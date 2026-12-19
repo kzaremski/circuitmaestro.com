@@ -257,7 +257,7 @@ def inject(text: str, bar: str, tags: str, frame_banner_name: str | None) -> str
         end = text.lower().rfind("</frameset>")
         inner = text[m.start(): end + len("</frameset>")]
         outer = (
-            '<frameset rows="44,*" border="0" frameborder="0">'
+            '<frameset rows="20,*" border="0" frameborder="0">'
             f'<frame src="{frame_banner_name}" name="im-bar" scrolling="no" noresize>'
             f"{inner}</frameset>"
         )
@@ -275,7 +275,11 @@ def inject(text: str, bar: str, tags: str, frame_banner_name: str | None) -> str
 
 
 def process_html(text: str, v: Version, rel: str, versions) -> tuple[str, str | None]:
-    text = MAILTO_RE.sub("", text)
+    # Derek's address no longer reaches him: keep the link, but have it
+    # explain that (handled by banner.js) instead of opening a mail client.
+    text = MAILTO_RE.sub(
+        ' href="#" data-im-email title="Derek\'s email address is no longer active"', text
+    )
     text = ATTR_RE.sub(
         lambda m: m.group(1) + m.group(2) + rewrite_url(m.group(3), v, rel) + m.group(2), text
     )
