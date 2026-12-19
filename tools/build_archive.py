@@ -49,8 +49,22 @@ MAILTO_RE = re.compile(
 
 
 def q_digest(query: str) -> str:
-    # Must match the downloader's naming: sha256(query)[:12]
-    return hashlib.sha256(query.encode()).hexdigest()[:12]
+    # Must match the downloader's naming: sha256(normalized query)[:12]
+    return hashlib.sha256(normalize_query(query).encode()).hexdigest()[:12]
+
+
+def normalize_query(query: str) -> str:
+    """Match wayback_machine_downloader's sanitize_and_prepare_id: percent-decode
+    until stable, then strip '<!--' runs and control characters."""
+    raw = query.encode("utf-8", "surrogateescape")
+    while True:
+        dec = re.sub(rb"%([0-9A-Fa-f]{2})", lambda m: bytes([int(m.group(1), 16)]), raw)
+        if dec == raw:
+            break
+        raw = dec
+    text = raw.decode("utf-8", "replace")
+    text = re.sub(r"<!--+", "", text)
+    return re.sub(r"[\x00-\x1f]", "", text)
 
 
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".gif", ".bmp"}
@@ -308,6 +322,24 @@ def process_html(text: str, v: Version, rel: str, versions) -> tuple[str, str | 
     return out, extra
 
 
+NOT_ARCHIVED_PAGE = """<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Page not archived</title></head>
+<body style="margin:0;font:16px/1.5 Georgia,serif;background:#f0f0f0;color:#333">
+<div style="max-width:560px;margin:15vh auto;padding:0 16px;text-align:center">
+<h1 style="font-weight:normal">Page not archived</h1>
+<p>The Internet Archive only saved a placeholder from the old web host for
+this page, so its contents are lost.</p>
+<p><a href="{home}">Back to Derek's web file</a></p>
+</div></body></html>
+"""
+
+
+def is_host_placeholder(data: bytes) -> bool:
+    """The old host's bot-check page ("One moment, please..."), captured by
+    the Wayback Machine instead of the real page."""
+    return b"wsidchk" in data or b"One moment, please" in data
+
+
 def decode(b: bytes) -> str:
     try:
         return b.decode("utf-8")
@@ -338,7 +370,11 @@ def main():
             dst.parent.mkdir(parents=True, exist_ok=True)
             ext = os.path.splitext(rel)[1].lower()  # published name, not the .php download
             if ext in HTML_EXT:
-                text, extra = process_html(decode(src.read_bytes()), v, rel, versions)
+                data = src.read_bytes()
+                if is_host_placeholder(data):
+                    home = "../" * rel.count("/") or "./"
+                    data = NOT_ARCHIVED_PAGE.format(home=home).encode()
+                text, extra = process_html(decode(data), v, rel, versions)
                 dst.write_text(text, encoding="utf-8")
                 if extra:
                     (dst.parent / (Path(rel).stem + ".memoriam.html")).write_text(
@@ -350,6 +386,8 @@ def main():
                     lambda m: f'url("{rewrite_url(m.group(2), v, rel)}")', text
                 )
                 dst.write_text(text, encoding="utf-8")
+            elif is_host_placeholder(src.read_bytes()):
+                continue  # e.g. sitemap.xml: only the host's bot-check was archived
             else:
                 shutil.copy2(src, dst)
             # Files borrowed while rewriting this one need processing too.
