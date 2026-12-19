@@ -1,0 +1,224 @@
+<!DOCTYPE HTML>
+<html>
+
+<head><link rel="stylesheet" href="../../../_memoriam/banner.css"><script src="../../../_memoriam/banner.js" defer></script>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9" />
+<meta name="keywords" content="Derek's web file, dataholster, fluke, 
+fluke 87, ultrasonic, multiplexer, rs-232, caller id, sco-pilot, 
+scopilot, circuit cellar, tektronix, derek matsunaga, Apple remote, 
+sntp, sntp clock" />
+<title>SNTP clock</title>
+<link rel="stylesheet" type="text/css" href="../../projects.css" />
+</head>
+
+<body><div id="im-bar" role="banner"><span class="im-title">In Memoriam: Derek Matsunaga</span><span class="im-note">An archived copy of Derek's web file, restored from the Internet Archive.</span><label class="im-pick">Version <select onchange="if(this.value)window.top.location.href=this.value"><option value="../../../2004/">2004 version</option><option value="../../../2018/Projects/SNTPclock/" selected>2018 version</option><option value="../../../2026/Projects/SNTPclock/">Final version (2026)</option></select></label></div>
+
+<banner_style><a href="../../"><img src="../../Graphics/CircuitMaestro.gif"></a></banner_style><nav_style><center><font size=1><br><a href="../../"><img SRC="../../Buttons/Home.png" BORDER=0 height=27 width=107></a><br><br><a href="../"><img SRC="../../Buttons/Projects.png" BORDER=0 height=27 width=107></a><br><br><a href="../../Cat/"><img SRC="../../Buttons/Cat.png" BORDER=0 height=27 width=107></a><br><br><a href="../../RSX/"><img SRC="../../Buttons/RSX.png" BORDER=0 height=27 width=107></a><br><br><br><br><A><img SRC="../../Buttons/Email.png" BORDER=0 height=27 width=107></a><br></center></nav_style>
+
+<projects_desc_style>
+<center>
+<img src="SNTPclockLogo.png">
+<br>
+<br>
+<hr>
+<br>
+<font size=4>
+<i>SNTP Clock Project History</i>
+</font size>
+</center>
+<br>
+<br>
+&nbsp &nbsp &nbsp The SNTP (<b><u>S</u></b>imple <b><u>N</u></b>etwork <b><u>T</u></b>ime <b><u>P</u></b>rotocol) Clock project was completed in mid 2011.  Four units were built &#8212 two with blue displays, one with a green display, and one with a red display.
+<br>
+<br>
+<hr>
+<br>
+<center>
+<font size=4>
+<i>SNTP Clock Project Abstract</i>
+</font size>
+</center>
+<a href="OnBench.shtml" name="OnBench"><img src="thumbOnBench.jpg" align=right border=2 hspace=10 vspace=10></a>
+<br>
+<br>
+&nbsp &nbsp &nbsp I needed a clock for my AV cabinet &#8212 as there was no conveniently visible clock in my media room.  I wanted it to have the following features:
+
+<ul>
+
+<li>Simplicity.  No need for alarm(s) or date functions.  Just a clock to look at while listening to music or watching movies.</li>
+
+<li>Blue displays to match those of the nearby AV equipment.</li>
+
+<li>Displays at least 1" tall.  With my deteriorating eyesight and darkness in the media room, I didn't want to squint between looking at the TV and the clock.</li>
+
+<li>"No touch" operation.  No buttons or switches.  Controlled with an IR remote &#8212 preferably the Apple remote.  I admire its simplicity and small size and I already had an extra one.  Plus, brand-new ones can be obtained on eBay for about $5 each.</li>
+<a href="Cabinet.shtml" name="InCabinet"><img src="thumbCabinet.jpg" align=right border=2 hspace=10 vspace=10></a>
+<li>Network connected.  My AV cabinet already had an Ethernet switch for the AppleTV and AV receiver.  It would be nice to have the ability to manage the clock over the network.</li>
+
+
+
+<li>Auto setting after power outage &#8212 in keeping with the "no touch" theme.  I decided on  <a href="http://www.nist.gov/pml/div688/grp40/its.cfm" target=blank>SNTP (<b>S</b>imple <b>N</b>etwork <b>T</b>ime <b>P</b>rotocol)</a> for this &#8212 hence the name of the clock.</li>
+
+<li>The clock must look "at home" and "worthy" in the cabinet amongst other equipment from the likes of Pioneer, Panasonic, and Apple.</li>
+</ul>
+
+
+
+
+&nbsp &nbsp &nbsp I spent many hours searching high and low to purchase something like this (or even close), with no results.  Sometimes, if you can't buy what you want, you must build it yourself.
+
+<br>
+<br>
+&nbsp &nbsp &nbsp The clock is based on an Atmel AVR <a 
+href="http://www.atmel.com/devices/ATMEGA168.aspx" 
+target=blank>ATmega168</a> microcontroller (16K flash, 1K RAM, 512 
+bytes EEPROM) running at 
+10MHz.  It 
+handles time keeping, display driving/multiplexing, the IR interface, and command processing.  It is the only digital IC in the design.  The network interface is accomplished with a <a href="http://www.lantronix.com/device-networking/embedded-device-servers/xport.html" target=blank>Lantronix Xport</a> connected to the AVR.  The blue displays came from a Chinese electronics supplier via eBay (~$25 for 20 pieces, shipped!).<br>
+
+<a href="InCabinet.shtml" name="InCabinet"><img src="thumbInCabinet.jpg" align=right border=2 hspace=10 vspace=10></a>
+<br>
+
+&nbsp &nbsp &nbsp The software was written entirely in C using GCC for 
+AVR.  It uses interrupts to keep time and to drive the seven-segment 
+displays, as well as to deal with serial data to and from the Xport.  
+Decoding the IR remote is also handled with interrupts.  The "main()" 
+loop is only 
+used to process IR commands and to generate menus on the seven-segment 
+displays.  The 
+code takes-up about 11K of flash and 
+uses about 540 bytes of RAM.
+<br>
+
+
+<br>
+
+
+&nbsp &nbsp &nbsp The software has a command processor for manually controlling the clock via network (or direct serial connection).  It provides basic debug functions like read/write memory, dump memory, display software version, etc.  It also has clock specific commands for adjusting brightness, setting the display format, turning the colons on and off, and dumping raw IR data from the Apple remote.  Click <a href="Commands.shtml" name="Commands">here</a> to see the full list of commands.  Click the <a href="CommandVideo.shtml" name="CommandVideo">video</a> link to see some of the commands in action.
+<br>
+<br>
+
+&nbsp &nbsp &nbsp On power-up, the AVR requests the time from one of 
+three predetermined <a href="http://tf.nist.gov/tf-cgi/servers.cgi" 
+target=blank>SNTP servers</a>, whose IP addresses are stored in EEPROM.  
+If one server is unreachable, the software will cycle through all three 
+servers until the time is obtained.  The rightmost decimal point is 
+illuminated during this process to indicate that the clock is attempting 
+to synchronize.  After the initial synchronization, the clock will <a href="CommandVideo.shtml" name="CommandVideo"><img src="thumbCommandVideo.png" align=right border=2 hspace=10 vspace=10></a>
+synchronize once per day at a predetermined time that is stored in 
+EEPROM (I prefer the early morning hours so that I won't see it adjust).  
+Left unsynchronized, the clock gains about 1/2 second a day.
+
+<br>
+<br>
+
+
+
+&nbsp &nbsp &nbsp The IR remote (Apple remote) is used to control the 
+clock in the absence of a network connection.  The remote can be paired with the clock &#8212 which is important since the clock resides in the same cabinet as an AppleTV (don't want one to interfere with the other).  Pressing the "menu" button on the remote cycles through menus that are displayed on the clock's seven-segment displays.  The menu sequence is listed below.  Click <a href="RemoteVideo.shtml" name="RemoteVideo">here</a> for a video demonstration of the menu system.
+
+<br>
+<ul>
+<li>IP: display the clock's IP address</li>
+<a href="RemoteVideo.shtml" name="RemoteVideo"><img src="thumbRemoteVideo.png" align=right border=2 hspace=10 vspace=10></a>
+<li>SYnc: synchronize the clock to SNTP now</li>
+<li>britE: adjusts the display brightness by number (the brightness can always be adjusted with the + and - buttons while the time is displayed, but not numerically)</li>
+<li>colon: turn colons on or off</li>
+
+<li>12 or 24: select 12 or 24 hour display format</li>
+<li>PAir: pair the remote to the clock</li>
+<li>unPAir: unpair the remote from the clock</li>
+<li>utc: set the local time offset from UTC</li>
+</ul>
+
+&nbsp &nbsp &nbsp In software, the IR receiver triggers an interrupt that decodes the IR data.  That data, if valid, is stored for the "main" loop to process.  Invalid data (i.e. from a non-Apple remote) is ignored.
+<br>
+<a href="BareBoard.shtml" name="BareBoard"><img src="thumbBareBoard.jpg" align=right border=2 hspace=10 vspace=10></a>
+<br>
+&nbsp &nbsp &nbsp The PCB is a two layer, 0.062" thick board measuring 8.12" x 2.25".  They were made by <a href="http://www.4pcb.com/" target=blank>Advanced Circuits</a> &#8212 about $140 for five pieces in five days with plated through-holes plus soldermask and silkscreen on both sides.  A PDF of the artwork is available below.
+<br>
+<br>
+&nbsp &nbsp &nbsp As noted above, one of my requirements was that the 
+clock must have a finished, professional appearance that blends well 
+with neighboring AV equipment.  Since I don't have the tools or the 
+skills to make such an enclosure myself, I had to look elsewhere.  <i>A 
+Bud or 
+Pactec style project box simply would not be acceptable.</i>
+<br>
+<br>
+&nbsp &nbsp &nbsp I decided to have the enclosure made from a picture 
+frame.  Who better to cut perfect angles in metal frames than a picture 
+frame shop?  I visited seven local frame shops before I found one that 
+could make a piece smaller than about 4" (for the sides).  The frame 
+goes together with standard framing hardware that I cut and re-tapped 
+for 
+the short sides.  A smoked plexiglass front panel hides everything that 
+isn't illuminated.
+
+<br>
+<br>
+<center>
+<table WIDTH="90%" border=0>
+
+<tr>
+<td><nowrap><center><a href="PCBAfront.shtml" name="PCBAfront"><img src="thumbPCBAfront.jpg"></a></td>
+<td><nowrap><center><a href="PCBAback.shtml" name="PCBAback"><img src="thumbPCBAback.jpg"></a></td>
+<td><nowrap><center><a href="Parts.shtml" name="Parts"><img src="thumbParts.jpg"></a></td>
+<td><nowrap><center><a href="ClockBack.shtml" name="ClockBack"><img src="thumbClockBack.jpg"></a></td>
+<td><nowrap><center><a href="ClockFront.shtml" name="ClockFront"><img src="thumbClockFront.jpg"></a></td>
+<td><nowrap><center><a href="RGBclocks.shtml" name="RGBclocks"><img src="thumbRGBclocks.jpg"></a></td>
+</tr>
+
+<tr>
+<td><nowrap><center><a href="PCBAfront.shtml" name="PCBAfront">PCBA front</a></td>
+<td><nowrap><center><a href="PCBAback.shtml" name="PCBAback">PCBA back</a></td>
+<td><nowrap><center><a href="Parts.shtml" name="Parts">Ready for assembly</a></td>
+<td><nowrap><center><a href="ClockBack.shtml" name="ClockBack">Clock back</a></td>
+<td><nowrap><center><a href="ClockFront.shtml" name="ClockFront">Clock front</a></td>
+<td><nowrap><center><a href="RGBclocks.shtml" name="RGBclocks">RGB clocks</a></td>
+</tr>
+
+</table>
+</center>
+
+<br>
+<hr>
+<br>
+<center><font size=4>
+<i>SNTP Clock resources</i>
+</font size>
+<br>
+<br>
+
+<table WIDTH="90%" border=0>
+
+<tr>
+<td><nowrap><center><font size=4><u>Format</u></font size></center></td>
+<td><nowrap><font size=4><u>Title</u></font size></td>
+<td><nowrap><font size=4><u>Size</u></font size></td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/PDFsmall.gif"></center></td>
+<td nowrap><a href="SNTPclockSchematic.pdf" target=blank>Download schematic and BOM</td>
+<td nowrap>3 pages, 70K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/PDFsmall.gif"></center></td>
+<td nowrap><a href="SNTPclockArtwork.pdf" target=blank>Download PCB artwork</a></td>
+<td nowrap>5 pages, 570K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/PDFsmall.gif"></center></td>
+<td nowrap><a href="AppleRemoteNotes.pdf" target=blank>Download Apple remote protocol & notes</a></td>
+<td nowrap>1 page, 30K</td>
+</tr>
+
+</table>
+
+</center>
+</projects_desc_style>
+</body>
+</html>

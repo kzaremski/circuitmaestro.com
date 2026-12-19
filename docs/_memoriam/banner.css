@@ -1,0 +1,45 @@
+#im-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: #1d1d1f;
+  color: #e8e8ea;
+  border-bottom: 1px solid #000;
+  font: 14px/1.2 Georgia, "Times New Roman", serif;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#im-bar .im-title {
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+#im-bar .im-note {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #a9a9ae;
+  font-style: italic;
+}
+#im-bar .im-pick {
+  font: 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #c8c8cc;
+}
+#im-bar select {
+  margin-left: 6px;
+  font: inherit;
+  color: #1d1d1f;
+}
+@media (max-width: 640px) {
+  #im-bar .im-note { display: none; }
+}
+body.im-frame { margin: 0; }

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page not found</title>
+  <script>
+    // Old links like /Projects/SNTPclock/ predate the version folders:
+    // send them to the same path in the final version.
+    (function () {
+      var p = location.pathname;
+      if (!/^\/(2004|2018|2026)(\/|$)/.test(p)) {
+        location.replace("/2026" + p + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Page not found. <a href="/2026/">Go to Derek's web file</a>.</p>
+</body>
+</html>
