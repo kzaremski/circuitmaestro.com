@@ -418,7 +418,11 @@ this page, so its contents are lost.</p>
 def is_host_placeholder(data: bytes) -> bool:
     """The old host's bot-check page ("One moment, please..."), captured by
     the Wayback Machine instead of the real page."""
-    return b"wsidchk" in data or b"One moment, please" in data
+    return (
+        b"wsidchk" in data
+        or b"One moment, please" in data
+        or b"<title>Captcha</title>" in data  # the host's reCAPTCHA wall
+    )
 
 
 def decode(b: bytes) -> str:

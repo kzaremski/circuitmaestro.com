@@ -29,6 +29,12 @@ Files Derek's pages link to that were never archived:
 | `Projects/SNTPclock/CommandVideo.m4v` | `/2018/Projects/SNTPclock/CommandVideo.shtml` |
 | `Projects/SNTPclock/RemoteVideo.m4v` | `/2018/Projects/SNTPclock/RemoteVideo.shtml` |
 
+The two SNTP clock videos (`.m4v`) are probably not lost: the final
+version of the same pages embeds videos from Derek's YouTube channel
+instead ("SNTP Clock menus", "Demonstration of SNTP Clock
+commands"), still up as of December 2026. Very likely the same
+recordings, but not confirmed. See EXTERNAL_LINKS.md.
+
 ## Photo gallery
 
 Derek's gallery (`/gallery2/`) lists **158 photos** across the archived

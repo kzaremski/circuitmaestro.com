@@ -197,6 +197,13 @@ def main():
                 for pg in sorted(pages):
                     refs.append(f"`/{prefix + '/' if prefix else ''}{pg}`")
             w(f"| `{rel}` | {', '.join(refs)} |")
+        if any(r.endswith(".m4v") for r in broken):
+            w("")
+            w("The two SNTP clock videos (`.m4v`) are probably not lost: the final")
+            w("version of the same pages embeds videos from Derek's YouTube channel")
+            w("instead (\"SNTP Clock menus\", \"Demonstration of SNTP Clock")
+            w("commands\"), still up as of December 2026. Very likely the same")
+            w("recordings, but not confirmed. See EXTERNAL_LINKS.md.")
     w("")
 
     # Gallery

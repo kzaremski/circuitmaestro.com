@@ -38,7 +38,7 @@ DELAY = 1.5  # seconds between requests, to stay under rate limits
 def is_bad(data: bytes, ext: str) -> str | None:
     if not data:
         return "empty"
-    if b"wsidchk" in data or b"One moment, please" in data:
+    if b"wsidchk" in data or b"One moment, please" in data or b"<title>Captcha</title>" in data:
         return "botcheck"
     if ext in MAGIC and not data.startswith(MAGIC[ext]):
         return "wrongtype"

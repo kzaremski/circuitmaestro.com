@@ -87,7 +87,8 @@ The site is static and served by GitHub Pages from `docs/`.
    (requires Pillow).
 
 5. `tools/missing_report.py raw docs MISSING.md` regenerates the inventory
-   of what's missing. `tools/serve.py` previews `docs/` locally the way GitHub
+   of what's missing, and `tools/external_links.py docs EXTERNAL_LINKS.md`
+   the list of outside links and embeds to archive. `tools/serve.py` previews `docs/` locally the way GitHub
    Pages serves it.
 
 ## Removal requests
