@@ -1,0 +1,125 @@
+<html>
+<head><link rel="canonical" href="https://circuitmaestro.com/Projects/sCoPilot/sCoPilot.html"><meta name="description" content="sCo-Pilot Project History The sCo-Pilot project was completed in May 1999. It was awarded 1st place in Circuit Cellar&#x27;s Design99 contest. The sCo-Pilot..."><link rel="stylesheet" href="../../_memoriam/banner.css"><script src="../../_memoriam/banner.js" defer></script>
+   <title>ScoPilot</title>
+</head>
+<body><div id="im-bar" role="banner"><span class="im-title">In Memoriam: Derek Matsunaga</span><span class="im-note">An archived copy of Derek's web file, restored from the Internet Archive.</span><label class="im-pick">Version <select onchange="if(this.value)window.top.location.href=this.value"><option value="../../2004/Projects/sCoPilot/sCoPilot.html">2004 version</option><option value="../../2018/Projects/sCoPilot/sCoPilot.html">2018 version</option><option value="../../Projects/sCoPilot/sCoPilot.html" selected>Final version (2026)</option></select></label></div>
+
+
+<body bgcolor ="white" marginwidth=10 marginheight=10>
+<center>
+<img src="sCoPilotLogo.gif">
+<br>
+<br>
+<hr>
+<br>
+<font size=4>
+<i>sCo-Pilot Project History</i>
+</font size>
+</center>
+<br>
+<br>
+&nbsp &nbsp &nbsp The sCo-Pilot project was completed in May 1999.  It was awarded 1st place in <a href="http://www.circuitcellar.com/d99winners/" target=_blank>Circuit Cellar's Design99 contest</a>.  The sCo-Pilot name has been <a href="http://www.uspto.gov/web/menu/tm.html" target=_blank>trademarked</a> and a provisional patent application has been filed with the <a href="http://www.uspto.gov" target=_blank>USPTO</a> for commercial purposes.
+<br>
+<br>
+<hr>
+<br>
+<center>
+<font size=4>
+<i>sCo-Pilot Project Abstract</i>
+</font size>
+</center>
+<br>
+
+<a href="Photo1.html"><img src="ThumbPhoto1.gif" align=right border=2 hspace=10 vspace=10></a>
+<br>
+&nbsp &nbsp &nbsp The unprecedented functionality of modern digital oscilloscopes (as well as other test equipment) is unquestionable.  Many of the modern digital scopes are eclipsing their analog counterparts in applications ranging from digital systems debug to RF design.  However, the advantages of many of  these advanced capabilities can be somewhat negated by cumbersome user interfaces.  Sometimes there are not enough buttons (function keys) on the scope, or quantities intuitively associated with knobs require multiple keystrokes to adjust.
+<br>
+<br>
+
+&nbsp &nbsp &nbsp As the name implies, the sCo-Pilot is a device intended to function as a "copilot" for operating an oscilloscope.  Targeted at the <a href="http://www.tek.com/Measurement/scopes/index/prodindex_handheld.html" target=_blank>Tektronix THS series</a> of handheld digital oscilloscopes, the sCo-Pilot functions as a "copilot" between the user and the scope.  In this capacity, the sCo-Pilot provides the following features:
+<br>
+<ul>
+<li>Non-invasive human interface enhancement.  All interfacing is accomplished via the scope's RS-232 port.  No modification to the scope is necessary to use the sCo-Pilot.
+<li>Convenient (non-invasive) attachment to the existing THS handle brackets.
+<li>Single button access to commonly used features which are normally buried in hierarchical sub menus.
+<li><a href="http://www.grayhill.com/" target=_blank>Detented optical encoders</a> (digital knobs) for adjusting quantities traditionally associated with analog knobs.
+<li>All knobs recognize acceleration to enhance the "analog" feel.
+<li>At-a-glance LED indication of current instrument status.  This supplements the lack of screen indication on the THS series.
+</ul>
+
+&nbsp &nbsp &nbsp Although the sCo-Pilot project was designed specifically for use with the Tektronix THS series, it is important to emphasize that the sCo-Pilot concept could be applied to many other digitally controlled instruments.
+<br>
+<br>
+<a href="Photo2.html" name="Photo2"><img src="ThumbPhoto2.gif" align=right border=2 hspace=10 vspace=10></a>
+&nbsp &nbsp &nbsp The sCo-Pilot utilizes the RS-232 instruction set of the THS series to translate user actions into scope commands.  On the surface, this task may appear to be fairly trivial.  However, the command structure (syntax) of the THS series is not very conducive to embedded control.  It requires floating point capability and unique handling for almost every different command.  Additionally, the command processor needs to be fast enough to perform rudimentary floating point operations while providing the user with  instant operational feedback.  These obstacles were surmounted through the use of the <a href="http://199.104.132.208/ProdCat/sg/0,1251,M98634,00.html" target=_blank>Motorola 68HC908GP20</a> (herein after referred to as the 'GP20).  With its high operating speed (203ns instruction cycle @ 19.660MHz) and vast FLASH program space (20K bytes), the 'GP20 made implementation of the sCo-Pilot practical.
+<br>
+<br>
+&nbsp &nbsp &nbsp The sCo-Pilot system consists of two major components...namely the 'GP20 and an EEPROM based CPLD - the <a href="http://www.latticesemi.com/products/devices/mach1_2.html" target=_blank>Vantis MACH211</a> 64 macrocell CPLD.  The 'GP20 handles all of the user interface and command processing while the CPLD functions strictly as an SPI-based I/O expander to drive 29 of the sCo-Pilot's 31 status LEDs.  The firmware for the CPLD was written in ABEL and compiled using the <a href="http://www.latticesemi.com/products/destools/mstarter.html" target=_blank>Vantis starter software</a>.  This component was selected based on the availability of sample parts and development tools (the starter kit was already on hand).  Likewise, all 'GP20 software was written in assembly, using <a href="http://www.pemicro.com/ics08/index.html" target=_blank>P&E Micro's free 'GP20 utilities</a>, to minimize the cost of development tools.  There was no budget (or time) for a C compiler in this project.
+<br>
+<br>
+&nbsp &nbsp &nbsp Most of the development effort went into the 'GP20 software.  As mentioned earlier, interfacing an embedded CPU to the THS scope is not straight forward.  To address this issue, the software was written in a "state machine" style in which the CPU continuously executes a main loop whose functions are state machines based on user commands.  This style of code structure enables each different action (button press or knob turn) to have its own custom state machine which is independent of any others - thus eliminating many if-then comparisons and exceptions to rules.
+<br>
+<br>
+<a href="Photo3.html" name="Photo3"><img src="ThumbPhoto3.gif" align=right border=2 hspace=10 vspace=10></a>&nbsp &nbsp &nbsp When the user presses a button, a state machine handler for that button becomes part of the main loop.  The execution of the state machine "locks-out" the execution of all others until the currently running state machine is finished.  This prevents multiple state machines from running simultaneously and confusing the scope.  However, multiple button presses are "queued" and executed when the previous button handler is complete.
+<br>
+<br>
+&nbsp &nbsp &nbsp The main loop runs continuously with a nominal loop time of about 250&#181s.  This high speed loop allows the incoming 9600BPS serial data to be polled (through the SCI) rather than interrupt driven.  The only active interrupt is the timer interrupt - which is used to keep real time by providing a "tick" every millisecond.  Other activities performed as part of the main loop include updating LEDs, debouncing keys, reading knobs, and counting idle time.  If the sCo-Pilot is idle for a given amount of time, it automatically polls the scope for current status information.  This effectively re-synchronizes the sCo-Pilot with the scope in case the user changed something on the scope's front panel.
+<br>
+<br>
+&nbsp &nbsp &nbsp Operationally, the sCo-Pilot project was successful in providing human interface enhancement to the THS scope.  The sCo-Pilot has eliminated the frustration and confusion of using the scope's native "soft keys" to cycle through hierarchical menus.  Single button access to commonly used features, knobs (with acceleration) for adjusting analog quantities, and LED status indication have dramatically increased user efficiency and usability of the THS scopes.
+
+<br>
+<br>
+<hr>
+<br>
+<center><font size=4>
+<i>sCo-Pilot resources</i>
+</font size>
+<br>
+<br>
+
+<center>
+<table WIDTH="90%" border=0>
+
+<tr>
+<td><nowrap><center><font size=4><u>Format</u></font size></center></td>
+<td><nowrap><font size=4><u>Title</u></font size></td>
+<td><nowrap><font size=4><u>Size</u></font size></td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/PDFsmall.gif"></center></td>
+<td nowrap><a href="sCoPilot.pdf">Download complete project documentation</td>
+<td nowrap>97 pages, 1.5M</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/PDFsmall.gif"></center></td>
+<td nowrap><a href="sCoPilotSchematic.pdf">Download sCo-Pilot schematic</a></td>
+<td nowrap>2 pages, 60K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/Expandersmall.gif"></center></td>
+<td nowrap><a href="sCoPilotCode.zip">Download sCo-Pilot source code</a></td>
+<td nowrap>ZIP, 25K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/Expandersmall.gif"></center></td>
+<td nowrap><a href="sCoPilotCPLD.zip">Download sCo-Pilot CPLD firmware</a></td>
+<td nowrap>ZIP, 2K</td>
+</tr>
+
+</table>
+</center>
+
+<br>
+<br>
+
+<center>
+<a href="http://www.adobe.com/products/acrobat/readstep.html" target=_blank><img src="../../_memoriam/missing.png" BORDER="0" HEIGHT="31" WIDTH="88"></a>
+</center>
+
+</body>
+</html>

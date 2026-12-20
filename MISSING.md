@@ -13,21 +13,21 @@ Files Derek's pages link to that were never archived:
 
 | File | Linked from |
 | --- | --- |
-| `Projects/CCID/CCIDcode.sit` | `2004/Projects/CCID/CCID.html` |
-| `Projects/DataHolster/DataHolster83.sit` | `2004/Projects/DataHolster/DataHolster.html`, `2018/Projects/DataHolster/DataHolster.html`, `2026/Projects/DataHolster/DataHolster.html` |
-| `Projects/DataHolster/DataHolster83.zip` | `2018/Projects/DataHolster/index.html`, `2026/Projects/DataHolster/index.html` |
-| `Projects/DataHolster/DataHolster87.sit` | `2004/Projects/DataHolster/DataHolster.html`, `2018/Projects/DataHolster/DataHolster.html`, `2026/Projects/DataHolster/DataHolster.html` |
-| `Projects/DataHolster/DataHolster87.zip` | `2018/Projects/DataHolster/index.html`, `2026/Projects/DataHolster/index.html` |
-| `Projects/MuxBox/MUXcode.sit` | `2004/Projects/MuxBox/MuxBox.html`, `2018/Projects/MuxBox/MuxBox.html`, `2026/Projects/MuxBox/MuxBox.html` |
-| `Projects/MuxBox/MUXcode.zip` | `2018/Projects/MuxBox/index.html`, `2026/Projects/MuxBox/index.html` |
-| `Projects/MuxBox/MUXcpld.sit` | `2004/Projects/MuxBox/MuxBox.html`, `2018/Projects/MuxBox/MuxBox.html`, `2026/Projects/MuxBox/MuxBox.html` |
-| `Projects/MuxBox/MUXcpld.zip` | `2018/Projects/MuxBox/index.html`, `2026/Projects/MuxBox/index.html` |
-| `Projects/sCoPilot/sCoPilotCode.sit` | `2004/Projects/sCoPilot/sCoPilot.html` |
-| `Projects/sCoPilot/sCoPilotCode.zip` | `2018/Projects/sCoPilot/index.html`, `2018/Projects/sCoPilot/sCoPilot.html`, `2026/Projects/sCoPilot/index.html`, `2026/Projects/sCoPilot/sCoPilot.html` |
-| `Projects/sCoPilot/sCoPilotCPLD.sit` | `2004/Projects/sCoPilot/sCoPilot.html` |
-| `Projects/sCoPilot/sCoPilotCPLD.zip` | `2018/Projects/sCoPilot/index.html`, `2018/Projects/sCoPilot/sCoPilot.html`, `2026/Projects/sCoPilot/index.html`, `2026/Projects/sCoPilot/sCoPilot.html` |
-| `Projects/SNTPclock/CommandVideo.m4v` | `2018/Projects/SNTPclock/CommandVideo.shtml` |
-| `Projects/SNTPclock/RemoteVideo.m4v` | `2018/Projects/SNTPclock/RemoteVideo.shtml` |
+| `Projects/CCID/CCIDcode.sit` | `/2004/Projects/CCID/CCID.html` |
+| `Projects/DataHolster/DataHolster83.sit` | `/2004/Projects/DataHolster/DataHolster.html`, `/2018/Projects/DataHolster/DataHolster.html`, `/Projects/DataHolster/DataHolster.html` |
+| `Projects/DataHolster/DataHolster83.zip` | `/2018/Projects/DataHolster/index.html`, `/Projects/DataHolster/index.html` |
+| `Projects/DataHolster/DataHolster87.sit` | `/2004/Projects/DataHolster/DataHolster.html`, `/2018/Projects/DataHolster/DataHolster.html`, `/Projects/DataHolster/DataHolster.html` |
+| `Projects/DataHolster/DataHolster87.zip` | `/2018/Projects/DataHolster/index.html`, `/Projects/DataHolster/index.html` |
+| `Projects/MuxBox/MUXcode.sit` | `/2004/Projects/MuxBox/MuxBox.html`, `/2018/Projects/MuxBox/MuxBox.html`, `/Projects/MuxBox/MuxBox.html` |
+| `Projects/MuxBox/MUXcode.zip` | `/2018/Projects/MuxBox/index.html`, `/Projects/MuxBox/index.html` |
+| `Projects/MuxBox/MUXcpld.sit` | `/2004/Projects/MuxBox/MuxBox.html`, `/2018/Projects/MuxBox/MuxBox.html`, `/Projects/MuxBox/MuxBox.html` |
+| `Projects/MuxBox/MUXcpld.zip` | `/2018/Projects/MuxBox/index.html`, `/Projects/MuxBox/index.html` |
+| `Projects/sCoPilot/sCoPilotCode.sit` | `/2004/Projects/sCoPilot/sCoPilot.html` |
+| `Projects/sCoPilot/sCoPilotCode.zip` | `/2018/Projects/sCoPilot/index.html`, `/2018/Projects/sCoPilot/sCoPilot.html`, `/Projects/sCoPilot/index.html`, `/Projects/sCoPilot/sCoPilot.html` |
+| `Projects/sCoPilot/sCoPilotCPLD.sit` | `/2004/Projects/sCoPilot/sCoPilot.html` |
+| `Projects/sCoPilot/sCoPilotCPLD.zip` | `/2018/Projects/sCoPilot/index.html`, `/2018/Projects/sCoPilot/sCoPilot.html`, `/Projects/sCoPilot/index.html`, `/Projects/sCoPilot/sCoPilot.html` |
+| `Projects/SNTPclock/CommandVideo.m4v` | `/2018/Projects/SNTPclock/CommandVideo.shtml` |
+| `Projects/SNTPclock/RemoteVideo.m4v` | `/2018/Projects/SNTPclock/RemoteVideo.shtml` |
 
 ## Photo gallery
 

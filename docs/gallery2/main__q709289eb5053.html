@@ -1,0 +1,38 @@
+<div id="im-bar" role="banner"><span class="im-title">In Memoriam: Derek Matsunaga</span><span class="im-note">An archived copy of Derek's web file, restored from the Internet Archive.</span><label class="im-pick">Version <select onchange="if(this.value)window.top.location.href=this.value"><option value="../2004/">2004 version</option><option value="../2018/gallery2/main__q709289eb5053.html">2018 version</option><option value="../gallery2/main__q709289eb5053.html" selected>Final version (2026)</option></select></label></div><head><link rel="canonical" href="https://circuitmaestro.com/gallery2/main__q709289eb5053.html"><link rel="stylesheet" href="../_memoriam/banner.css"><script src="../_memoriam/banner.js" defer></script></head>var search_SearchBlock_promptString, search_SearchBlock_input,
+    search_SearchBlock_errorString, search_SearchBlock_inProgressString;
+var search_submitted = false;
+
+function search_SearchBlock_init(prompt, error, inProgress) {
+    search_SearchBlock_promptString = prompt;
+    search_SearchBlock_errorString = error;
+    search_SearchBlock_inProgressString = inProgress;
+    search_SearchBlock_input = document.getElementById('search_SearchBlock').searchCriteria;
+
+    search_SearchBlock_input.value = prompt;
+}
+
+function search_SearchBlock_checkForm() {
+    var sc = search_SearchBlock_input.value;
+    if (search_submitted) {
+	alert(search_SearchBlock_inProgressString);
+	return false;
+    } else if (sc == search_SearchBlock_promptString || sc == '') {
+	alert(search_SearchBlock_errorString);
+	return false;
+    }
+    document.getElementById('search_SearchBlock').submit();
+    search_submitted = true;
+    return true;
+}
+
+function search_SearchBlock_focus() {
+    if (search_SearchBlock_input.value == search_SearchBlock_promptString) {
+	search_SearchBlock_input.value = '';
+    }
+}
+
+function search_SearchBlock_blur() {
+    if (search_SearchBlock_input.value == '') {
+	search_SearchBlock_input.value = search_SearchBlock_promptString;
+    }
+}

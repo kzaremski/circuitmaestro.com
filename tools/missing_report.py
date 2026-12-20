@@ -56,13 +56,17 @@ def text(s: str) -> str:
 def broken_site_links(docs: Path):
     """target -> {version: set(referring pages)} for non-gallery targets."""
     out = collections.defaultdict(lambda: collections.defaultdict(set))
-    for folder, _ in VERSIONS:
-        root = docs / folder
+    # The final version is at the docs root, beside the older version folders.
+    not_final = {prefix for _, prefix, _ in VERSIONS if prefix} | {"_memoriam", "404.html"}
+    for _, prefix, _ in VERSIONS:
+        root = docs / prefix if prefix else docs
         for p in root.rglob("*"):
             if p.suffix.lower() not in (".html", ".htm", ".shtml"):
                 continue
             rel_page = p.relative_to(root).as_posix()
             if rel_page.startswith("gallery2/"):
+                continue
+            if not prefix and rel_page.split("/")[0] in not_final:
                 continue
             for u in LINK_RE.findall(p.read_text(errors="replace")):
                 u = html.unescape(u).split("#")[0].split("?")[0]
@@ -79,7 +83,7 @@ def broken_site_links(docs: Path):
                     continue  # outside the version (e.g. shared _memoriam)
                 if rel.startswith("gallery2/"):
                     continue
-                out[rel][folder].add(rel_page)
+                out[rel][prefix].add(rel_page)
     return out
 
 
@@ -88,8 +92,8 @@ def broken_site_links(docs: Path):
 class Gallery:
     def __init__(self, raw: Path):
         self.files = {}  # main__q<hash> -> Path (real content only)
-        for folder, _ in VERSIONS:
-            gdir = raw / folder / "gallery2"
+        for key, _, _ in VERSIONS:
+            gdir = raw / key / "gallery2"
             if not gdir.is_dir():
                 continue
             for p in gdir.glob("main__q*"):
@@ -189,9 +193,9 @@ def main():
         w("| --- | --- |")
         for rel in sorted(broken, key=str.lower):
             refs = []
-            for folder, pages in broken[rel].items():
+            for prefix, pages in sorted(broken[rel].items(), key=lambda kv: kv[0] or "9999"):
                 for pg in sorted(pages):
-                    refs.append(f"`{folder}/{pg}`")
+                    refs.append(f"`/{prefix + '/' if prefix else ''}{pg}`")
             w(f"| `{rel}` | {', '.join(refs)} |")
     w("")
 

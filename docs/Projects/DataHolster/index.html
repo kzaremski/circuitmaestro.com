@@ -1,0 +1,127 @@
+<!DOCTYPE HTML>
+<html>
+
+<head><link rel="canonical" href="https://circuitmaestro.com/Projects/DataHolster/"><meta name="description" content="DataHolster Project History The DataHolster project was completed in 1992. It was awarded 3rd place in Circuit Cellar&#x27;s Fourth Annual Design Contest. A..."><link rel="stylesheet" href="../../_memoriam/banner.css"><script src="../../_memoriam/banner.js" defer></script>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9" />
+<meta name="keywords" content="Derek's web file, dataholster, fluke, fluke 87, ultrasonic, multiplexer, rs-232, caller id, sco-pilot, scopilot, circuit cellar, tektronix, derek matsunaga" />
+<title>DataHolster</title>
+<link rel="stylesheet" type="text/css" href="../../projects.css" />
+</head>
+
+<body><div id="im-bar" role="banner"><span class="im-title">In Memoriam: Derek Matsunaga</span><span class="im-note">An archived copy of Derek's web file, restored from the Internet Archive.</span><label class="im-pick">Version <select onchange="if(this.value)window.top.location.href=this.value"><option value="../../2004/">2004 version</option><option value="../../2018/Projects/DataHolster/">2018 version</option><option value="../../Projects/DataHolster/" selected>Final version (2026)</option></select></label></div>
+
+<banner_style><a href="../../"><img src="../../Graphics/CircuitMaestro.gif"></a></banner_style><nav_style><center><font size=1><br><a href="../../"><img SRC="../../Buttons/Home.png" BORDER=0 height=27 width=107></a><br><br><a href="../"><img SRC="../../Buttons/Projects.png" BORDER=0 height=27 width=107></a><br><br><a href="../../Cat/"><img SRC="../../Buttons/Cat.png" BORDER=0 height=27 width=107></a><br><br><a href="../../RSX/"><img SRC="../../Buttons/RSX.png" BORDER=0 height=27 width=107></a><br><br><br><br><A href="#" data-im-email title="Derek's email address is no longer active"><img SRC="../../Buttons/Email.png" BORDER=0 height=27 width=107></a><br></center></nav_style>
+
+<projects_desc_style>
+<center>
+
+<img src="DataHolsterLogo.gif">
+</center>
+<br>
+<hr>
+<br>
+<center>
+<font size=4>
+<i>DataHolster Project History</i>
+</font size>
+</center>
+<br>
+<br>
+&nbsp &nbsp &nbsp The DataHolster project was completed in 1992.  It was awarded 3rd place in <a href="http://www.circuitcellar.com/" target=_blank>Circuit Cellar's</a> Fourth Annual Design Contest.  A feature article about the project appeared in Issue #39 (October 1993).
+<br>
+<br>
+<hr>
+<br>
+<center>
+<font size=4>
+<i>DataHolster Project Abstract</i>
+</font size>
+</center>
+<br>
+<br>
+
+<table align=right COLS=1 width=5>
+<tr>
+<td><a href="Photo1.shtml" name="Photo1"><img src="ThumbPhoto1.gif" border=2 align=right hspace=10 vspace=10></a></td>
+</tr>
+
+<tr>
+<td><a href="Photo2.shtml" name="Photo2"><img src="ThumbPhoto2.gif" border=2 align=right  hspace=10 vspace=10></a></td>
+</tr>
+
+<tr>
+<td><a href="Photo3.shtml" name="Photo3"><img src="ThumbPhoto3.gif" border=2 align=right  hspace=10 vspace=10></a></td>
+</tr>
+</table>
+
+
+&nbsp &nbsp &nbsp The purpose of this project is to utilize the "ultrasonic output" capabilities of the Fluke 80 series multimeters.  These hand held multimeters have the capability to broadcast information about what is on their displays.  This little-known feature (I have spoken with some Fluke engineers who are not aware of it) is enabled when the meter's HOLD button is depressed for about two seconds while turning the power on.
+<br>
+<br>
+&nbsp &nbsp &nbsp It should be noted that Fluke does not support this function as an end-user application.  The ultrasonic output feature is used for final testing the unit at the factory.  Hence, deciphering the data format was a major portion of this project.
+<br>
+<br>
+&nbsp &nbsp &nbsp The Fluke 80 series transmits display information via a small speaker (actually a piezo-electric device) to the outside world.  This information is modulated using on-off keying (OOK) on about 16KHz.  For development purposes, a 3/32" headphone jack was installed in parallel with this speaker to hardwire the signal to the decoding circuit.  A microphone type detector was incorporated into the design to satisfy users who do not want to modify their meters.
+<br>
+<br>
+&nbsp &nbsp &nbsp After figuring-out the Fluke's data format, a small 68HC705K1 microcontroller based circuit was constructed to convert the data from Fluke's format into ASCII and transmit the ASCII values at 9600BPS in RS-232 format.  RS-232 was chosen because it is a standard format which most personal computers can read.
+<br>
+<br>
+&nbsp &nbsp &nbsp The applications for this project are numerous.  The Fluke 87 is an extremely versatile handheld multimeter capable of making true RMS measurements.  This project can be used as an automated data logger for environmental measurements such as temperature (with a thermal probe), humidity, motor RPM modulation, long-term power line monitoring, etc.  Also, this project can be used as an "automated" lab notebook in that the user can instantly record anything measured by the meter.
+<br>
+<br>
+<hr>
+<br>
+<center><font size=4>
+<i>DataHolster resources</i>
+</font size>
+<br>
+<br>
+
+<center>
+<table WIDTH="90%" border=0>
+
+<tr>
+<td><nowrap><center><font size=4><u>Format</u></font size></center></td>
+<td><nowrap><font size=4><u>Title</u></font size></td>
+<td><nowrap><font size=4><u>Size</u></font size></td>
+</tr>
+
+
+<tr>
+<td nowrap><center><img src="../../Graphics/PDFsmall.gif"></center></td>
+<td nowrap><a href="DataHolster.pdf" target=_blank>Download complete project documentation</a></td>
+<td nowrap>29 pages, 330K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/PDFsmall.gif"></center></td>
+<td nowrap><a href="DataHolster_Schematic.pdf" target=_blank>Download DataHolster schematic</a></td>
+<td nowrap>2 pages, 112K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/Expandersmall.gif"></center></td>
+<td nowrap><a href="DataHolster83.zip" target=_blank>Download DataHolster source code for Fluke 83/85</a></td>
+<td nowrap>ZIP, 5K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/Expandersmall.gif"></center></td>
+<td nowrap><a href="DataHolster87.zip" target=_blank>Download DataHolster source code for Fluke 87</a></td>
+<td nowrap>ZIP, 5K</td>
+</tr>
+
+</table>
+</center>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+</projects_desc_style>
+
+</body>
+</html>

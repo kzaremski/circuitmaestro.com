@@ -1,32 +1,0 @@
-<!DOCTYPE HTML>
-<html>
-
-<head><link rel="stylesheet" href="../../../_memoriam/banner.css"><script src="../../../_memoriam/banner.js" defer></script>
-<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9" />
-<title>CCID</title>
-<link rel="stylesheet" type="text/css" href="../../projects.css" />
-</head>
-
-<body><div id="im-bar" role="banner"><span class="im-title">In Memoriam: Derek Matsunaga</span><span class="im-note">An archived copy of Derek's web file, restored from the Internet Archive.</span><label class="im-pick">Version <select onchange="if(this.value)window.top.location.href=this.value"><option value="../../../2004/">2004 version</option><option value="../../../2018/Projects/CCID/Photo4.shtml">2018 version</option><option value="../../../2026/Projects/CCID/Photo4.shtml" selected>Final version (2026)</option></select></label></div>
-
-<banner_style><a href="../../"><img src="../../Graphics/CircuitMaestro.gif"></a></banner_style><nav_style><center><font size=1><br><a href="../../"><img SRC="../../Buttons/Home.png" BORDER=0 height=27 width=107></a><br><br><a href="../"><img SRC="../../Buttons/Projects.png" BORDER=0 height=27 width=107></a><br><br><a href="../../Cat/"><img SRC="../../Buttons/Cat.png" BORDER=0 height=27 width=107></a><br><br><a href="../../RSX/"><img SRC="../../Buttons/RSX.png" BORDER=0 height=27 width=107></a><br><br><br><br><A href="#" data-im-email title="Derek's email address is no longer active"><img SRC="../../Buttons/Email.png" BORDER=0 height=27 width=107></a><br></center></nav_style>
-
-<projects_desc_style>
-
-<center>
-<a href='index.html'><img src="CCIDLogo.gif"></a>
-<br>
-<br>
-<font size=4>
-<i>An inside view of the handset unit shows the extreme lack of space.<br>
-All components are glued to the handset chassis.<br>
-There is no room for perfboard or a through hole PCB.</i>
-</font size>
-<br>
-<br>
-<img src="Photo4.jpeg" border=2>
-</center>
-&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp 
-</projects_desc_style>
-</body>
-</html>

@@ -28,10 +28,10 @@ A bar at the top of every page lets you switch between them:
 | --- | --- | --- |
 | 2004 | [`/2004/`](https://circuitmaestro.com/2004/) | The original frames-and-GIF-buttons site |
 | 2018 | [`/2018/`](https://circuitmaestro.com/2018/) | The redesign, plus the photo gallery |
-| Final | [`/2026/`](https://circuitmaestro.com/2026/) | The site as it last stood |
+| Final | [`/`](https://circuitmaestro.com/) | The site as it last stood, at Derek's original addresses |
 
-Old links such as `circuitmaestro.com/Projects/SNTPclock/` redirect to the
-same page in the final version.
+The final version lives at the site root, so old links and bookmarks such as
+`circuitmaestro.com/Projects/SNTPclock/` still work.
 
 ## What's missing
 
@@ -69,14 +69,26 @@ The site is static and served by GitHub Pages from `docs/`.
    wayback_machine_downloader circuitmaestro.com --to 20260210123020 -d raw/2026
    ```
 
-2. `tools/build_archive.py raw docs` turns those downloads into `docs/<version>/`:
-   it makes links relative to each version, fixes filename case for GitHub
+2. `tools/repair_captures.py raw/2026 20260210123020` replaces files the
+   Wayback Machine only captured as the old host's "One moment, please..."
+   bot-check page with the newest real capture.
+
+3. `tools/build_archive.py raw docs` turns those downloads into the site:
+   the final version at the root of `docs/`, older ones in `docs/2004/` and
+   `docs/2018/`. It makes links relative, fixes filename case for GitHub
    Pages, gives gallery pages and photos proper `.html`/`.jpg` names, borrows
    files that were only archived in a later snapshot, swaps never-archived
-   images for the placeholder, and adds the memorial bar and version picker.
+   images for the placeholder, adds the memorial bar and version picker, and
+   writes search engine metadata (canonical links, descriptions, `sitemap.xml`,
+   `robots.txt`). It replaces everything in `docs/` except `CNAME`,
+   `.nojekyll`, `404.html`, and `_memoriam/`.
 
-3. `tools/make_placeholder.py docs/_memoriam` draws the placeholder images
+4. `tools/make_placeholder.py docs/_memoriam` draws the placeholder images
    (requires Pillow).
+
+5. `tools/missing_report.py raw docs MISSING.md` regenerates the inventory
+   of what's missing. `tools/serve.py` previews `docs/` locally the way GitHub
+   Pages serves it.
 
 ## Removal requests
 

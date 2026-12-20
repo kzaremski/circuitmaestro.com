@@ -1,0 +1,123 @@
+<!DOCTYPE HTML>
+<html>
+
+<head><link rel="canonical" href="https://circuitmaestro.com/Projects/MuxBox/"><meta name="description" content="MuxBox Project History The MuxBox project was completed in November 1998. It was built strictly for use in the home shop, and therefore is not as well..."><link rel="stylesheet" href="../../_memoriam/banner.css"><script src="../../_memoriam/banner.js" defer></script>
+<meta http-equiv="X-UA-Compatible" content="IE=EmulateIE9" />
+<meta name="keywords" content="Derek's web file, dataholster, fluke, fluke 87, ultrasonic, multiplexer, rs-232, caller id, sco-pilot, scopilot, circuit cellar, tektronix, derek matsunaga" />
+<title>MuxBox</title>
+<link rel="stylesheet" type="text/css" href="../../projects.css" />
+</head>
+
+<body><div id="im-bar" role="banner"><span class="im-title">In Memoriam: Derek Matsunaga</span><span class="im-note">An archived copy of Derek's web file, restored from the Internet Archive.</span><label class="im-pick">Version <select onchange="if(this.value)window.top.location.href=this.value"><option value="../../2004/">2004 version</option><option value="../../2018/Projects/MuxBox/">2018 version</option><option value="../../Projects/MuxBox/" selected>Final version (2026)</option></select></label></div>
+
+<banner_style><a href="../../"><img src="../../Graphics/CircuitMaestro.gif"></a></banner_style><nav_style><center><font size=1><br><a href="../../"><img SRC="../../Buttons/Home.png" BORDER=0 height=27 width=107></a><br><br><a href="../"><img SRC="../../Buttons/Projects.png" BORDER=0 height=27 width=107></a><br><br><a href="../../Cat/"><img SRC="../../Buttons/Cat.png" BORDER=0 height=27 width=107></a><br><br><a href="../../RSX/"><img SRC="../../Buttons/RSX.png" BORDER=0 height=27 width=107></a><br><br><br><br><A href="#" data-im-email title="Derek's email address is no longer active"><img SRC="../../Buttons/Email.png" BORDER=0 height=27 width=107></a><br></center></nav_style>
+
+<projects_desc_style>
+<center>
+
+<img src="MuxBoxLogo.gif">
+</center>
+<br>
+<hr>
+<br>
+<center>
+<font size=4>
+<i>MuxBox Project History</i>
+</font size>
+</center>
+<br>
+<br>
+&nbsp &nbsp &nbsp The MuxBox project was completed in November 1998.  It was built strictly for use in the home shop, and therefore is not as well documented as other projects (i.e. it never left the house).
+<br>
+<br>
+<hr>
+<br>
+<center>
+<font size=4>
+<i>MuxBox Project Abstract</i>
+</font size>
+</center>
+<br>
+<br>
+
+<table align=right COLS=1 width=5>
+<tr>
+<td><a href="Photo1.shtml" name="Photo1"><img src="ThumbPhoto1.gif" border=2 align=right hspace=10 vspace=10></a></td>
+</tr>
+
+<tr>
+<td><a href="Photo2.shtml" name="Photo2"><img src="ThumbPhoto2.gif" border=2 align=right  hspace=10 vspace=10></a></td>
+</tr>
+
+<tr>
+<td><a href="Photo3.shtml" name="Photo3"><img src="ThumbPhoto3.gif" border=2 align=right  hspace=10 vspace=10></a></td>
+</tr>
+</table>
+
+
+&nbsp &nbsp &nbsp The purpose of the MuxBox is to enable up to eight RS-232 serial devices to be simultaneously connected to a single PC serial port (the term "PC" refers to a personal computer...the MuxBox works equally well on Macintosh and "PC" platforms).  The target application for the MuxBox is connecting several pieces of lab intrumentation to a computer for data acquisition and control.  This allows software control of the instruments connected to the MuxBox - without having to tie-up more than one serial port or manually switch cables.
+<br>
+<br>
+&nbsp &nbsp &nbsp Host software for the MuxBox is typically an application specific program.  The user writes a custom data acquisition program (usually in C, although a "visual" implementation is possible) to perform a specific experiment.
+<br>
+<br>
+&nbsp &nbsp &nbsp The MuxBox utilizes the host's DTR signal to distinguish between commands and data.  When the host needs to switch the channel, it asserts DTR, issues a channel select command, and then deasserts DTR.  Subsequent RS-232 communication occurs over the most recently selected channel.  MuxBox commands are issued using 9600-8-N-1, but communication over the selected channel can occur at any baud rate and data format, depending on the instrument attached.  The MuxBox may also be controlled from its front panel for debugging purposes or manual channel switching.
+<br>
+<br>
+&nbsp &nbsp &nbsp Internally, the MuxBox is built around a Motorola 68HC705J1A microcontroller and a Vantis MACH211 CPLD.  The 'J1A handles the RS-232 communication with the host computer and command processing  while the MACH211 handles the data multiplexing functions.  Final RS-232 level shifting is accomplished using two MAX208 quad RS-232 transceivers.  Each channel connector has Tx and Rx LEDs and a channel select LED <a href="Photo1.shtml" name="Photo1">(see front panel photo)</a>.
+<br>
+<br>
+&nbsp &nbsp &nbsp Software for the 'J1A was written in assembly and is available for download.  The CPLD firmware was written in ABEL and compiled using Vantis starter software and is available for download below.  Since this project was intended strictly for home shop use, please accept my apologies for the lack of comments in the source code.  If necessary, specific questions regarding the MuxBox can be submitted via <A href="#" data-im-email title="Derek's email address is no longer active">E-mail</A>.
+<br>
+<br>
+<hr>
+<br>
+<center><font size=4>
+<i>MuxBox resources</i>
+</font size>
+<br>
+<br>
+
+<center>
+<table WIDTH="90%" border=0>
+
+<tr>
+<td><nowrap><center><font size=4><u>Format</u></font size></center></td>
+<td><nowrap><font size=4><u>Title</u></font size></td>
+<td><nowrap><font size=4><u>Size</u></font size></td>
+</tr>
+
+
+<tr>
+<td nowrap><center><img src="../../Graphics/PDFsmall.gif"></center></td>
+<td nowrap><a href="MuxBoxSchematic.pdf" target=blank>Download MuxBox schematic</a></td>
+<td nowrap>1 page, 380K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/Expandersmall.gif"></center></td>
+<td nowrap><a href="MUXcode.zip" target=blank>Download MuxBox source code</a></td>
+<td nowrap>ZIP, 3K</td>
+</tr>
+
+<tr>
+<td nowrap><center><img src="../../Graphics/Expandersmall.gif"></center></td>
+<td nowrap><a href="MUXcpld.zip" target=blank>Download MuxBox CPLD code</a></td>
+<td nowrap>ZIP, 1K</td>
+</tr>
+
+</table>
+</center>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+</projects_desc_style>
+
+</body>
+</html>
